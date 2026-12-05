@@ -2,7 +2,7 @@ import { FeaturePage, type ListRow } from "@/components/finance/finance-ui";
 import type { IconName } from "@/components/ui/icon";
 
 type PreviewConfig = {
-  eyebrow: string; title: string; description: string; actionLabel?: string;
+  eyebrow: string; title: string; description: string; actionLabel?: string; actionHref?: string;
   metrics: Array<{ label: string; value: string; note: string; icon?: IconName }>;
   primaryTitle: string; primarySubtitle: string; primaryRows: ListRow[];
   secondaryTitle: string; secondarySubtitle: string; secondaryRows: ListRow[];
@@ -18,9 +18,9 @@ const configs = {
       { label: "Perlu koreksi", value: "1", note: "riwayat tetap tersimpan", icon: "clipboard" },
     ],
     primaryTitle: "Riwayat transaksi", primarySubtitle: "Aktual, tidak dibatalkan, dan langsung berdampak pada kas", primaryRows: [
-      { title: "Penerimaan Scaffolding", subtitle: "5 Des 2026 · dicatat Anggota", value: "+ Rp5.000.000", status: "Pemasukan", tone: "success", icon: "briefcase", href: "/transaksi/contoh-001" },
-      { title: "Belanja kebutuhan rumah", subtitle: "4 Des 2026 · Rumah Surabaya", value: "− Rp725.000", status: "Pengeluaran", tone: "warning", icon: "receipt", href: "/transaksi/contoh-002" },
-      { title: "Pembayaran listrik", subtitle: "2 Des 2026 · Tertaut ke tagihan", value: "− Rp830.000", status: "Aktual", tone: "neutral", icon: "banknote", href: "/transaksi/contoh-003" },
+      { title: "Penerimaan Scaffolding", subtitle: "5 Des 2026 � dicatat Anggota", value: "+ Rp5.000.000", status: "Pemasukan", tone: "success", icon: "briefcase", href: "/transaksi/contoh-001" },
+      { title: "Belanja kebutuhan rumah", subtitle: "4 Des 2026 � Rumah Surabaya", value: "- Rp725.000", status: "Pengeluaran", tone: "warning", icon: "receipt", href: "/transaksi/contoh-002" },
+      { title: "Pembayaran listrik", subtitle: "2 Des 2026 � Tertaut ke tagihan", value: "- Rp830.000", status: "Aktual", tone: "neutral", icon: "banknote", href: "/transaksi/contoh-003" },
     ],
     secondaryTitle: "Pemeriksaan", secondarySubtitle: "Catatan yang perlu ditinjau tanpa menghapus sejarah", secondaryRows: [
       { title: "Konteks belum lengkap", subtitle: "1 transaksi memerlukan catatan", status: "Tinjau", tone: "warning" },
@@ -28,7 +28,7 @@ const configs = {
     ],
   },
   businesses: {
-    eyebrow: "Sumber pemasukan", title: "Usaha Keluarga", actionLabel: "Catat penerimaan", description: "Pantau penerimaan keluarga dari Scaffolding, Garam, Tembakau, dan kategori usaha lain.",
+    eyebrow: "Sumber pemasukan", title: "Usaha Keluarga", actionLabel: "Catat penerimaan", actionHref: "/transaksi?action=new", description: "Pantau penerimaan keluarga dari Scaffolding, Garam, Tembakau, dan kategori usaha lain.",
     metrics: [
       { label: "Scaffolding", value: "Rp7,5 jt", note: "contoh penerimaan aktual", icon: "briefcase" },
       { label: "Garam", value: "Rp3,0 jt", note: "contoh bagian keluarga", icon: "banknote" },
@@ -37,8 +37,8 @@ const configs = {
     ],
     primaryTitle: "Ringkasan sumber", primarySubtitle: "Hanya uang yang benar-benar diterima keluarga menjadi kas masuk", primaryRows: [
       { title: "Scaffolding", subtitle: "Pencatatan penerimaan dan biaya manual", value: "Rp7.500.000", status: "Aktif", tone: "success", icon: "briefcase", href: "/usaha/scaffolding" },
-      { title: "Garam", subtitle: "Default keluarga 2/3 · pekerja 1/3", value: "Rp3.000.000", status: "Dapat diubah", tone: "neutral", href: "/usaha/garam" },
-      { title: "Tembakau", subtitle: "Default keluarga 1/2 · petani 1/2", value: "Rp2.000.000", status: "Dapat diubah", tone: "neutral", href: "/usaha/tembakau" },
+      { title: "Garam", subtitle: "Default keluarga 2/3 � pekerja 1/3", value: "Rp3.000.000", status: "Dapat diubah", tone: "neutral", href: "/usaha/garam" },
+      { title: "Tembakau", subtitle: "Default keluarga 1/2 � petani 1/2", value: "Rp2.000.000", status: "Dapat diubah", tone: "neutral", href: "/usaha/tembakau" },
     ],
     secondaryTitle: "Aturan penting", secondarySubtitle: "Basis pembagian harus dijelaskan", secondaryRows: [
       { title: "Biaya produksi", subtitle: "Belum diverifikasi, bukan berarti nol", status: "Perlu data", tone: "warning" },
@@ -64,7 +64,7 @@ const configs = {
     ],
   },
   obligations: {
-    eyebrow: "Kewajiban & penerimaan", title: "Utang dan Piutang", actionLabel: "Tambah catatan", description: "Pisahkan pokok kewajiban dari arus kas pembayaran, pencairan, dan penagihan aktual.",
+    eyebrow: "Kewajiban & penerimaan", title: "Utang dan Piutang", description: "Pisahkan pokok kewajiban dari arus kas pembayaran, pencairan, dan penagihan aktual.",
     metrics: [
       { label: "Utang aktif", value: "Rp6,0 jt", note: "contoh sisa pokok", icon: "landmark" },
       { label: "Piutang aktif", value: "Rp3,5 jt", note: "contoh belum tertagih", icon: "wallet" },
@@ -81,7 +81,7 @@ const configs = {
     ],
   },
   planning: {
-    eyebrow: "Rencana", title: "Perencanaan Keuangan", actionLabel: "Buat rencana", description: "Susun kebutuhan mendatang tanpa mengurangi atau menambah saldo kas aktual.",
+    eyebrow: "Rencana", title: "Perencanaan Keuangan", description: "Susun kebutuhan mendatang tanpa mengurangi atau menambah saldo kas aktual.",
     metrics: [
       { label: "Rencana aktif", value: "4", note: "contoh kebutuhan mendatang", icon: "target" },
       { label: "Estimasi total", value: "Rp8,0 jt", note: "bukan kas keluar", icon: "wallet" },
@@ -107,7 +107,7 @@ const configs = {
       { label: "Transaksi", value: "18", note: "contoh baris laporan", icon: "clipboard" },
     ],
     primaryTitle: "Ringkasan periode", primarySubtitle: "Kas, kewajiban, dan rencana ditampilkan secara terpisah", primaryRows: [
-      { title: "Arus kas aktual", subtitle: "1–31 Desember 2026", value: "+ Rp8.225.000", status: "Contoh", tone: "neutral", icon: "chart" },
+      { title: "Arus kas aktual", subtitle: "1-31 Desember 2026", value: "+ Rp8.225.000", status: "Contoh", tone: "neutral", icon: "chart" },
       { title: "Penerimaan usaha", subtitle: "Scaffolding, Garam, Tembakau", value: "Rp12.500.000", status: "Contoh", tone: "neutral", icon: "briefcase" },
       { title: "Pengeluaran rumah", subtitle: "Operasional dan tagihan", value: "Rp4.275.000", status: "Contoh", tone: "neutral", icon: "home" },
     ],
@@ -119,7 +119,7 @@ const configs = {
   settings: {
     eyebrow: "Administrasi", title: "Pengaturan", description: "Kelola konfigurasi keluarga tanpa membuka akses publik atau menaruh data sensitif di browser.",
     metrics: [
-      { label: "Akun aktif", value: "5 / 5", note: "1 admin · 4 anggota", icon: "user" },
+      { label: "Akun aktif", value: "5 / 5", note: "1 admin � 4 anggota", icon: "user" },
       { label: "Kategori", value: "12", note: "contoh aktif", icon: "clipboard" },
       { label: "Saldo awal", value: "Belum", note: "perlu verifikasi admin", icon: "wallet" },
       { label: "Penyimpanan bukti", value: "Privat", note: "diaktifkan Phase 03", icon: "lock" },
@@ -141,3 +141,4 @@ export type PreviewKind = keyof typeof configs;
 export function RoutePreview({ kind }: { kind: PreviewKind }) {
   return <FeaturePage {...configs[kind]} />;
 }
+

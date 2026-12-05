@@ -1,10 +1,6 @@
 import Link from "next/link";
 import { Icon, type IconName } from "@/components/ui/icon";
 
-export function DataBadge() {
-  return <span className="inline-flex min-h-7 items-center rounded-lg bg-[#edf3ef] px-3 text-[10px] font-bold uppercase tracking-[0.07em] text-[#708279]">Data sintetis</span>;
-}
-
 export function Button({ children, icon, variant = "primary", disabled = false, href }: { children: React.ReactNode; icon?: IconName; variant?: "primary" | "secondary"; disabled?: boolean; href?: string }) {
   const content = <>{icon ? <Icon name={icon} size={17} /> : null}{children}</>;
   const className = `finance-button ${variant === "secondary" ? "secondary" : ""}`;
@@ -15,7 +11,7 @@ export function PageHeading({ eyebrow, title, description, action }: { eyebrow: 
   return (
     <header className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div><p className="text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--green-700)]">{eyebrow}</p><h1 className="mt-1.5 text-[28px] font-bold leading-tight tracking-[-0.035em] text-[var(--green-900)] sm:text-[32px]">{title}</h1><p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--muted)]">{description}</p></div>
-      <div className="flex shrink-0 items-center gap-2">{action}<DataBadge /></div>
+      {action ? <div className="flex shrink-0 items-center gap-2">{action}</div> : null}
     </header>
   );
 }
@@ -59,15 +55,15 @@ export function DetailList({ rows }: { rows: ListRow[] }) {
   );
 }
 
-export function FeaturePage({ eyebrow, title, description, metrics, primaryTitle, primarySubtitle, primaryRows, secondaryTitle, secondarySubtitle, secondaryRows, actionLabel }: {
+export function FeaturePage({ eyebrow, title, description, metrics, primaryTitle, primarySubtitle, primaryRows, secondaryTitle, secondarySubtitle, secondaryRows, actionLabel, actionHref }: {
   eyebrow: string; title: string; description: string;
   metrics: Array<{ label: string; value: string; note: string; icon?: IconName }>;
   primaryTitle: string; primarySubtitle: string; primaryRows: ListRow[];
-  secondaryTitle: string; secondarySubtitle: string; secondaryRows: ListRow[]; actionLabel?: string;
+  secondaryTitle: string; secondarySubtitle: string; secondaryRows: ListRow[]; actionLabel?: string; actionHref?: string;
 }) {
   return (
     <>
-      <PageHeading action={actionLabel ? <Button icon="plus">{actionLabel}</Button> : undefined} description={description} eyebrow={eyebrow} title={title} />
+      <PageHeading action={actionLabel && actionHref ? <Button href={actionHref} icon="plus">{actionLabel}</Button> : undefined} description={description} eyebrow={eyebrow} title={title} />
       <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">{metrics.map((metric) => <MetricCard key={metric.label} {...metric} />)}</div>
       <div className="mt-5 grid gap-5 xl:grid-cols-[1.65fr_1fr]"><Panel icon="clipboard" subtitle={primarySubtitle} title={primaryTitle}><DetailList rows={primaryRows} /></Panel><Panel icon="target" subtitle={secondarySubtitle} title={secondaryTitle}><DetailList rows={secondaryRows} /></Panel></div>
       <p className="mt-6 text-[10px] uppercase tracking-[0.055em] text-[#81958b]">Pratinjau antarmuka Phase 02 � Tidak terhubung database � Seluruh angka adalah data sintetis</p>

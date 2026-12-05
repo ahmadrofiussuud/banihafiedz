@@ -39,21 +39,20 @@ function SidebarContent({ pathname, close }: { pathname: string; close?: () => v
         <div className="grid size-10 place-items-center rounded-[10px] bg-white text-sm font-extrabold text-[var(--green-950)]">BH</div>
         <div><p className="text-[15px] font-extrabold tracking-[0.03em] text-white">BANI HAFIEDZ</p><p className="mt-0.5 text-[10px] text-emerald-100/75">Keuangan keluarga privat</p></div>
       </div>
-      <nav aria-label="Navigasi utama" className="flex min-h-0 flex-1 flex-col px-3 py-6">
+      <nav aria-label="Navigasi utama" className="flex min-h-0 flex-1 flex-col overflow-y-auto px-3 py-5">
         <p className="nav-section-label">Menu utama</p>
         <div className="mt-2 space-y-1">{mainNavigation.map((item) => <NavLink item={item} key={item.href} pathname={pathname} onNavigate={close} />)}</div>
         <div className="mt-6 border-t border-white/15 pt-5">
           <p className="nav-section-label">Akun</p>
           <div className="mt-2 space-y-1">
             {accountNavigation.map((item) => <NavLink item={item} key={item.href} pathname={pathname} onNavigate={close} />)}
-            <button className="app-nav-link w-full" disabled type="button"><span className="app-nav-icon"><Icon name="help" size={19} /></span><span>Pusat bantuan</span></button>
             <form action="/auth/logout" method="post"><button className="app-nav-link w-full" type="submit"><span className="app-nav-icon"><Icon name="arrow-right" size={19} /></span><span>Keluar</span></button></form>
           </div>
         </div>
       </nav>
-      <div className="m-4 mt-auto rounded-xl border border-white/15 bg-white/[0.07] p-3.5">
+      <div className="m-4 mt-2 shrink-0 rounded-xl border border-white/15 bg-white/[0.07] p-3.5">
         <div className="flex items-center gap-3"><span className="grid size-9 shrink-0 place-items-center rounded-full bg-[#e9f4ed] text-xs font-bold text-[var(--green-800)]">AK</span><div className="min-w-0"><p className="truncate text-sm font-semibold text-white">Anggota keluarga</p><p className="truncate text-[11px] text-emerald-100/70">Akun privat</p></div></div>
-        <p className="mt-3 border-t border-white/10 pt-2.5 text-[9px] font-medium uppercase tracking-[0.08em] text-emerald-100/55">Data sintetis - belum produksi</p>
+        <p className="mt-3 border-t border-white/10 pt-2.5 text-[9px] font-medium uppercase tracking-[0.08em] text-emerald-100/55">Akses keluarga privat</p>
       </div>
     </>
   );

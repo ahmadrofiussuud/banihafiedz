@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { AppShell } from "@/components/layout/app-shell";
 import { Button, DetailList, MetricCard, PageHeading, Panel, StatusPill } from "@/components/finance/finance-ui";
 import { Icon } from "@/components/ui/icon";
@@ -17,11 +18,10 @@ export default function DashboardPage() {
     <AppShell>
       <PageHeading action={<Button href="/transaksi?action=new" icon="plus">Catat transaksi</Button>} description="Pantau kas aktual, kewajiban, dan aktivitas keluarga tanpa mencampurkannya dengan rencana." eyebrow="Ringkasan / Desember 2026" title="Keuangan Keluarga" />
 
-      <section className="finance-wave relative mb-5 overflow-hidden rounded-[13px] border border-[#174f3b] bg-[var(--green-800)] p-5 text-white sm:border-[var(--border)] sm:bg-white sm:p-6 sm:text-[var(--foreground)]">
-        <span className="absolute inset-y-0 left-0 hidden w-2 bg-[var(--green-700)] sm:block" />
+      <section className="finance-wave relative mb-5 min-h-[145px] overflow-hidden rounded-[14px] border border-[#174f3b] bg-[var(--green-800)] p-5 text-white sm:p-6">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-          <div className="relative z-10 pl-1"><p className="text-[10px] font-bold uppercase tracking-[0.08em] text-emerald-100/75 sm:text-[var(--green-700)]">Saldo kas aktual</p><p className="mt-2 text-xl font-bold sm:text-2xl sm:text-[var(--green-900)]">Saldo awal belum ditetapkan</p><p className="mt-1 text-xs text-emerald-50/70 sm:text-[var(--muted)]">Admin perlu memverifikasi nominal dan tanggal referensi.</p></div>
-          <div className="flex items-center gap-2"><StatusPill tone="warning">Perlu pengaturan</StatusPill><Button variant="secondary">Atur saldo awal</Button></div>
+          <div className="relative z-10 pl-1"><p className="text-[10px] font-bold uppercase tracking-[0.08em] text-emerald-100/75">Saldo kas aktual</p><p className="mt-2 max-w-xl text-xl font-bold sm:text-2xl">Saldo awal belum ditetapkan</p><p className="mt-1 text-xs text-emerald-50/70">Admin perlu memverifikasi nominal dan tanggal referensi.</p></div>
+          <div className="relative z-10 flex flex-wrap items-center gap-2"><StatusPill tone="warning">Perlu pengaturan</StatusPill><Button href="/pengaturan" variant="secondary">Atur saldo awal</Button></div>
         </div>
       </section>
 
@@ -57,7 +57,7 @@ export default function DashboardPage() {
         ]} />
       </Panel>
 
-      <Panel aside={<button className="flex items-center gap-1.5 text-xs font-semibold text-emerald-50" type="button">Lihat semua <Icon name="arrow-right" size={15} /></button>} className="mt-5" icon="clipboard" subtitle="Catatan terbaru yang tersimpan di kas keluarga" title="Aktivitas transaksi">
+      <Panel aside={<Link className="flex items-center gap-1.5 text-xs font-semibold text-emerald-50" href="/transaksi">Lihat semua <Icon name="arrow-right" size={15} /></Link>} className="mt-5" icon="clipboard" subtitle="Catatan terbaru yang tersimpan di kas keluarga" title="Aktivitas transaksi">
         <div className="overflow-x-auto">
           <table className="w-full min-w-[690px] text-left text-xs"><thead className="bg-[#f4f8f5] text-[10px] uppercase tracking-[0.05em] text-[var(--muted)]"><tr><th className="px-5 py-3 font-semibold">Transaksi</th><th className="px-5 py-3 font-semibold">Kategori</th><th className="px-5 py-3 font-semibold">Tanggal</th><th className="px-5 py-3 font-semibold">Nominal</th><th className="px-5 py-3 font-semibold">Status</th></tr></thead><tbody className="divide-y divide-[var(--border)]"><tr><td className="px-5 py-4 font-semibold">Penerimaan Scaffolding</td><td className="px-5 py-4 text-[var(--muted)]">Usaha</td><td className="px-5 py-4 text-[var(--muted)]">5 Des 2026</td><td className="px-5 py-4 font-semibold text-[var(--green-700)]">+ Rp5.000.000</td><td className="px-5 py-4"><StatusPill>Aktual</StatusPill></td></tr><tr><td className="px-5 py-4 font-semibold">Belanja kebutuhan rumah</td><td className="px-5 py-4 text-[var(--muted)]">Rumah tangga</td><td className="px-5 py-4 text-[var(--muted)]">4 Des 2026</td><td className="px-5 py-4 font-semibold text-[#94601f]">- Rp725.000</td><td className="px-5 py-4"><StatusPill>Aktual</StatusPill></td></tr><tr><td className="px-5 py-4 font-semibold">Pembayaran listrik</td><td className="px-5 py-4 text-[var(--muted)]">Tagihan</td><td className="px-5 py-4 text-[var(--muted)]">2 Des 2026</td><td className="px-5 py-4 font-semibold text-[#94601f]">- Rp830.000</td><td className="px-5 py-4"><StatusPill tone="neutral">Tertaut</StatusPill></td></tr></tbody></table>
         </div>

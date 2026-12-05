@@ -40,11 +40,12 @@ button:disabled { cursor: not-allowed; }
 .app-nav-link.is-active::before { content: ""; position: absolute; left: 0; top: 8px; bottom: 8px; width: 3px; border-radius: 99px; background: #2d8a65; }
 .app-nav-icon { display: grid; width: 32px; height: 32px; flex: none; place-items: center; border-radius: 9px; background: #f1f6f1; color: #176747; }
 .app-nav-link.is-active .app-nav-icon { background: #176747; color: white; }
+.app-sidebar nav { scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.18) transparent; }
 
 .finance-wave::before, .finance-wave::after { content: ""; position: absolute; pointer-events: none; border-radius: 50%; }
 .finance-wave::before { right: -12%; bottom: -44%; width: 78%; height: 72%; background: rgba(104, 173, 139, .26); transform: rotate(-8deg); }
 .finance-wave::after { right: -20%; bottom: -58%; width: 96%; height: 72%; background: rgba(126, 191, 156, .18); transform: rotate(-5deg); }
-.finance-button { display: inline-flex; min-height: 40px; align-items: center; justify-content: center; gap: 8px; border: 1px solid var(--green-700); border-radius: 9px; background: var(--green-700); padding: 0 14px; color: white; font-size: 12px; font-weight: 700; }
+.finance-button { display: inline-flex; min-height: 40px; align-items: center; justify-content: center; gap: 8px; border: 1px solid var(--green-700); border-radius: 9px; background: var(--green-700); padding: 0 16px; color: white; font-size: 12px; font-weight: 700; box-shadow: 0 1px 0 rgba(5,49,35,.08); }
 .finance-button:hover { background: #12573c; }
 .finance-button.secondary { border-color: var(--border); background: white; color: var(--green-800); }
 .finance-button:disabled { opacity: .56; }
