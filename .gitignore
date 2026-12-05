@@ -1,0 +1,34 @@
+# dependencies and build output
+/node_modules/
+/.npm-cache/
+/.next/
+/.next-output/
+/out/
+/coverage/
+/playwright-report/
+/test-results/
+
+# local environment and credentials
+.env*
+!.env.example
+*.pem
+*.key
+
+# private family material and generated exports
+/private/
+/data/family/
+/evidence/
+/exports/
+*.xlsx
+*.xls
+*.pdf
+
+# local tooling
+.DS_Store
+Thumbs.db
+*.log
+*.tsbuildinfo
+
+# editor settings
+.vscode/
+.idea/

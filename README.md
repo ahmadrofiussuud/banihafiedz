@@ -47,4 +47,3 @@ All screens are Phase 02 interface previews using synthetic data. They demonstra
 - No database or external service is connected in Phase 02.
 
 Project scope and progress are documented under [`docs/`](docs/).
-
