@@ -1,0 +1,3 @@
+import{NextRequest,NextResponse}from"next/server";import{ACCESS_COOKIE}from"@/lib/auth/core";import{reportData,validPeriod}from"@/lib/reports/data";
+export async function GET(r:NextRequest){const t=r.cookies.get(ACCESS_COOKIE)?.value,start=r.nextUrl.searchParams.get("start")??"",end=r.nextUrl.searchParams.get("end")??"";if(!t)return NextResponse.json({error:"UNAUTHORIZED"},{status:401});if(!validPeriod(start,end))return NextResponse.json({error:"INVALID_PERIOD"},{status:400});try{return NextResponse.json(await reportData(t,start,end),{headers:{"Cache-Control":"private, no-store"}})}catch{return NextResponse.json({error:"DATA_REQUEST_FAILED"},{status:502})}}
+
