@@ -1,18 +1,10 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { AppShell } from "@/components/layout/app-shell";
-import { Button, DetailList, MetricCard, PageHeading, Panel, StatusPill } from "@/components/finance/finance-ui";
-import { Icon } from "@/components/ui/icon";
+import { Button, PageHeading } from "@/components/finance/finance-ui";
 import { BalanceCard } from "@/components/dashboard/balance-card";
+import { DashboardLive } from "@/components/dashboard/dashboard-live";
 
 export const metadata: Metadata = { title: "Dashboard" };
-
-const expenseBreakdown = [
-  { label: "Rumah tangga", value: "Rp1,72 jt", percent: 40, color: "#176747" },
-  { label: "Operasional usaha", value: "Rp1,28 jt", percent: 30, color: "#4f9677" },
-  { label: "Pendidikan", value: "Rp850 rb", percent: 20, color: "#8bb9a1" },
-  { label: "Lainnya", value: "Rp425 rb", percent: 10, color: "#d4e5da" },
-];
 
 export default function DashboardPage() {
   return (
@@ -20,8 +12,8 @@ export default function DashboardPage() {
       <PageHeading action={<Button href="/transaksi?action=new" icon="plus">Catat transaksi</Button>} description="Pantau kas aktual, kewajiban, dan aktivitas keluarga tanpa mencampurkannya dengan rencana." eyebrow="Ringkasan / Desember 2026" title="Keuangan Keluarga" />
 
       <BalanceCard />
-
-      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
+      <DashboardLive />
+      {/* <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         <MetricCard icon="banknote" label="Pemasukan bulan ini" note="contoh kas masuk aktual" value="Rp12,5 jt" />
         <MetricCard icon="wallet" label="Pengeluaran bulan ini" note="contoh kas keluar aktual" value="Rp4,28 jt" />
         <MetricCard icon="receipt" label="Tagihan belum dibayar" note="belum memengaruhi kas" value="3 item" />
@@ -61,7 +53,7 @@ export default function DashboardPage() {
           <table className="w-full min-w-[690px] text-left text-xs"><thead className="bg-[#f4f8f5] text-[10px] uppercase tracking-[0.05em] text-[var(--muted)]"><tr><th className="px-5 py-3 font-semibold">Transaksi</th><th className="px-5 py-3 font-semibold">Kategori</th><th className="px-5 py-3 font-semibold">Tanggal</th><th className="px-5 py-3 font-semibold">Nominal</th><th className="px-5 py-3 font-semibold">Status</th></tr></thead><tbody className="divide-y divide-[var(--border)]"><tr><td className="px-5 py-4 font-semibold">Penerimaan Scaffolding</td><td className="px-5 py-4 text-[var(--muted)]">Usaha</td><td className="px-5 py-4 text-[var(--muted)]">5 Des 2026</td><td className="px-5 py-4 font-semibold text-[var(--green-700)]">+ Rp5.000.000</td><td className="px-5 py-4"><StatusPill>Aktual</StatusPill></td></tr><tr><td className="px-5 py-4 font-semibold">Belanja kebutuhan rumah</td><td className="px-5 py-4 text-[var(--muted)]">Rumah tangga</td><td className="px-5 py-4 text-[var(--muted)]">4 Des 2026</td><td className="px-5 py-4 font-semibold text-[#94601f]">- Rp725.000</td><td className="px-5 py-4"><StatusPill>Aktual</StatusPill></td></tr><tr><td className="px-5 py-4 font-semibold">Pembayaran listrik</td><td className="px-5 py-4 text-[var(--muted)]">Tagihan</td><td className="px-5 py-4 text-[var(--muted)]">2 Des 2026</td><td className="px-5 py-4 font-semibold text-[#94601f]">- Rp830.000</td><td className="px-5 py-4"><StatusPill tone="neutral">Tertaut</StatusPill></td></tr></tbody></table>
         </div>
       </Panel>
-      <p className="mt-6 text-[10px] uppercase tracking-[0.055em] text-[#81958b]">Antarmuka Phase 03 - Seluruh angka masih berupa data sintetis</p>
+      <p className="mt-6 text-[10px] uppercase tracking-[0.055em] text-[#81958b]">Antarmuka Phase 03 - Seluruh angka masih berupa data sintetis</p> */}
     </AppShell>
   );
 }
