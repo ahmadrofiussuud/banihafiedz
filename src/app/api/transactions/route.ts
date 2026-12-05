@@ -34,7 +34,8 @@ async function readBody(request: NextRequest) {
   const classification = String(body.classification ?? "");
   const businessDate = String(body.business_date ?? "");
   const categoryId = String(body.category_id ?? "");
-  if (!directions.has(direction) || !classifications.has(classification) || !/^\d{4}-\d{2}-\d{2}$/.test(businessDate) || !categoryId || !Number.isSafeInteger(amount) || amount <= 0) return null;
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jakarta", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+  if (!directions.has(direction) || !classifications.has(classification) || !/^\d{4}-\d{2}-\d{2}$/.test(businessDate) || businessDate > today || !categoryId || !Number.isSafeInteger(amount) || amount <= 0) return null;
   return {
     business_date: businessDate,
     direction,
