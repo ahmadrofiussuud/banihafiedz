@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { ACCESS_COOKIE, getAuthConfig } from "@/lib/auth/core";
+import { ACCESS_COOKIE, getAuthConfig, isSameOrigin } from "@/lib/auth/core";
 
 const directions = new Set(["inflow", "outflow"]);
 const classifications = new Set([
@@ -15,6 +15,16 @@ function auth(request: NextRequest) {
     config,
     headers: { apikey: config.publishableKey, Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
   };
+}
+
+function mutationAllowed(request: NextRequest) {
+  return isSameOrigin(request.url, request.headers.get("origin"), request.headers.get("x-forwarded-host"));
+}
+
+function writeResult(response: Response, data: unknown, successStatus: number) {
+  if (!response.ok) return NextResponse.json(data, { status: response.status });
+  if (!Array.isArray(data) || data.length === 0) return NextResponse.json({ error: "ROW_NOT_CHANGED" }, { status: 404 });
+  return NextResponse.json(data, { status: successStatus });
 }
 
 async function readBody(request: NextRequest) {
@@ -49,16 +59,18 @@ export async function GET(request: NextRequest) {
 }
 
 export async function POST(request: NextRequest) {
+  if (!mutationAllowed(request)) return NextResponse.json({ error: "INVALID_ORIGIN" }, { status: 403 });
   const session = auth(request);
   if (!session) return NextResponse.json({ error: "UNAUTHORIZED" }, { status: 401 });
   const payload = await readBody(request);
   if (!payload) return NextResponse.json({ error: "INVALID_INPUT" }, { status: 400 });
   const response = await fetch(`${session.config.url}/rest/v1/transactions`, { method: "POST", headers: { ...session.headers, Prefer: "return=representation" }, body: JSON.stringify(payload), cache: "no-store" });
   const data = await response.json().catch(() => null);
-  return NextResponse.json(data, { status: response.ok ? 201 : response.status });
+  return writeResult(response, data, 201);
 }
 
 export async function PATCH(request: NextRequest) {
+  if (!mutationAllowed(request)) return NextResponse.json({ error: "INVALID_ORIGIN" }, { status: 403 });
   const session = auth(request);
   if (!session) return NextResponse.json({ error: "UNAUTHORIZED" }, { status: 401 });
   const id = request.nextUrl.searchParams.get("id");
@@ -67,10 +79,11 @@ export async function PATCH(request: NextRequest) {
   if (!payload) return NextResponse.json({ error: "INVALID_INPUT" }, { status: 400 });
   const response = await fetch(`${session.config.url}/rest/v1/transactions?id=eq.${encodeURIComponent(id)}&is_void=eq.false`, { method: "PATCH", headers: { ...session.headers, Prefer: "return=representation" }, body: JSON.stringify(payload), cache: "no-store" });
   const data = await response.json().catch(() => null);
-  return NextResponse.json(data, { status: response.ok ? 200 : response.status });
+  return writeResult(response, data, 200);
 }
 
 export async function DELETE(request: NextRequest) {
+  if (!mutationAllowed(request)) return NextResponse.json({ error: "INVALID_ORIGIN" }, { status: 403 });
   const session = auth(request);
   if (!session) return NextResponse.json({ error: "UNAUTHORIZED" }, { status: 401 });
   const id = request.nextUrl.searchParams.get("id");
@@ -78,6 +91,6 @@ export async function DELETE(request: NextRequest) {
   if (!id || reason.length < 3) return NextResponse.json({ error: "VOID_REASON_REQUIRED" }, { status: 400 });
   const response = await fetch(`${session.config.url}/rest/v1/transactions?id=eq.${encodeURIComponent(id)}&is_void=eq.false`, { method: "PATCH", headers: { ...session.headers, Prefer: "return=representation" }, body: JSON.stringify({ is_void: true, void_reason: reason.slice(0, 500) }), cache: "no-store" });
   const data = await response.json().catch(() => null);
-  return NextResponse.json(data, { status: response.ok ? 200 : response.status });
+  return writeResult(response, data, 200);
 }
 
