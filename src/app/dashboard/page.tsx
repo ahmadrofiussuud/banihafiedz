@@ -3,6 +3,7 @@ import Link from "next/link";
 import { AppShell } from "@/components/layout/app-shell";
 import { Button, DetailList, MetricCard, PageHeading, Panel, StatusPill } from "@/components/finance/finance-ui";
 import { Icon } from "@/components/ui/icon";
+import { BalanceCard } from "@/components/dashboard/balance-card";
 
 export const metadata: Metadata = { title: "Dashboard" };
 
@@ -18,12 +19,7 @@ export default function DashboardPage() {
     <AppShell>
       <PageHeading action={<Button href="/transaksi?action=new" icon="plus">Catat transaksi</Button>} description="Pantau kas aktual, kewajiban, dan aktivitas keluarga tanpa mencampurkannya dengan rencana." eyebrow="Ringkasan / Desember 2026" title="Keuangan Keluarga" />
 
-      <section className="finance-wave relative mb-5 min-h-[145px] overflow-hidden rounded-[14px] border border-[#174f3b] bg-[var(--green-800)] p-5 text-white sm:p-6">
-        <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-          <div className="relative z-10 pl-1"><p className="text-[10px] font-bold uppercase tracking-[0.08em] text-emerald-100/75">Saldo kas aktual</p><p className="mt-2 max-w-xl text-xl font-bold sm:text-2xl">Saldo awal belum ditetapkan</p><p className="mt-1 text-xs text-emerald-50/70">Admin perlu memverifikasi nominal dan tanggal referensi.</p></div>
-          <div className="relative z-10 flex flex-wrap items-center gap-2"><StatusPill tone="warning">Perlu pengaturan</StatusPill><Button href="/pengaturan" variant="secondary">Atur saldo awal</Button></div>
-        </div>
-      </section>
+      <BalanceCard />
 
       <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         <MetricCard icon="banknote" label="Pemasukan bulan ini" note="contoh kas masuk aktual" value="Rp12,5 jt" />
