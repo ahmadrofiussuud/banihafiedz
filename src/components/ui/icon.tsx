@@ -33,5 +33,6 @@ const paths: Record<IconName, React.ReactNode> = {
 };
 
 export function Icon({ name, size = 20, ...props }: SVGProps<SVGSVGElement> & { name: IconName; size?: number }) {
-  return <svg aria-hidden="true" fill="none" height={size} stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} viewBox="0 0 24 24" width={size} {...props}>{paths[name]}</svg>;
+  return <svg aria-hidden="true" fill="none" height={size} stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.65} viewBox="0 0 24 24" width={size} {...props}>{paths[name]}</svg>;
 }
+

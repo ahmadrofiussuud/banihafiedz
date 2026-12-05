@@ -5,8 +5,10 @@ export function DataBadge() {
   return <span className="inline-flex min-h-7 items-center rounded-lg bg-[#edf3ef] px-3 text-[10px] font-bold uppercase tracking-[0.07em] text-[#708279]">Data sintetis</span>;
 }
 
-export function Button({ children, icon, variant = "primary", disabled = false }: { children: React.ReactNode; icon?: IconName; variant?: "primary" | "secondary"; disabled?: boolean }) {
-  return <button className={`finance-button ${variant === "secondary" ? "secondary" : ""}`} disabled={disabled} type="button">{icon ? <Icon name={icon} size={17} /> : null}{children}</button>;
+export function Button({ children, icon, variant = "primary", disabled = false, href }: { children: React.ReactNode; icon?: IconName; variant?: "primary" | "secondary"; disabled?: boolean; href?: string }) {
+  const content = <>{icon ? <Icon name={icon} size={17} /> : null}{children}</>;
+  const className = `finance-button ${variant === "secondary" ? "secondary" : ""}`;
+  return href ? <Link className={className} href={href}>{content}</Link> : <button className={className} disabled={disabled} type="button">{content}</button>;
 }
 
 export function PageHeading({ eyebrow, title, description, action }: { eyebrow: string; title: string; description: string; action?: React.ReactNode }) {
@@ -20,9 +22,9 @@ export function PageHeading({ eyebrow, title, description, action }: { eyebrow: 
 
 export function MetricCard({ label, value, note, icon = "arrow-up-right" }: { label: string; value: string; note: string; icon?: IconName }) {
   return (
-    <article className="finance-wave relative min-h-36 overflow-hidden rounded-[14px] border border-[#174f3b] bg-[var(--green-800)] p-5 text-white">
-      <div className="relative z-10 flex items-start justify-between gap-3"><div><p className="text-sm font-medium text-emerald-50/80">{label}</p><p className="mt-3 text-[27px] font-bold leading-none tracking-[-0.03em]">{value}</p></div><span className="grid size-10 shrink-0 place-items-center rounded-xl bg-white/13 text-emerald-50"><Icon name={icon} /></span></div>
-      <p className="absolute bottom-4 left-5 z-10 text-[11px] text-emerald-50/68">{note}</p>
+    <article className="finance-wave relative min-h-[118px] overflow-hidden rounded-[12px] border border-[#174f3b] bg-[var(--green-800)] p-3.5 text-white sm:min-h-36 sm:rounded-[14px] sm:p-5">
+      <div className="relative z-10 flex items-start justify-between gap-2"><div className="min-w-0"><p className="text-[11px] font-medium leading-4 text-emerald-50/80 sm:text-sm">{label}</p><p className="mt-2 text-[23px] font-bold leading-none tracking-[-0.03em] sm:mt-3 sm:text-[27px]">{value}</p></div><span className="grid size-8 shrink-0 place-items-center rounded-[9px] bg-white/13 text-emerald-50 sm:size-10 sm:rounded-xl"><Icon name={icon} size={18} /></span></div>
+      <p className="absolute bottom-3 left-3.5 z-10 max-w-[calc(100%-28px)] truncate text-[9px] text-emerald-50/68 sm:bottom-4 sm:left-5 sm:text-[11px]">{note}</p>
     </article>
   );
 }
@@ -66,9 +68,10 @@ export function FeaturePage({ eyebrow, title, description, metrics, primaryTitle
   return (
     <>
       <PageHeading action={actionLabel ? <Button icon="plus">{actionLabel}</Button> : undefined} description={description} eyebrow={eyebrow} title={title} />
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">{metrics.map((metric) => <MetricCard key={metric.label} {...metric} />)}</div>
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">{metrics.map((metric) => <MetricCard key={metric.label} {...metric} />)}</div>
       <div className="mt-5 grid gap-5 xl:grid-cols-[1.65fr_1fr]"><Panel icon="clipboard" subtitle={primarySubtitle} title={primaryTitle}><DetailList rows={primaryRows} /></Panel><Panel icon="target" subtitle={secondarySubtitle} title={secondaryTitle}><DetailList rows={secondaryRows} /></Panel></div>
-      <p className="mt-6 text-[10px] uppercase tracking-[0.055em] text-[#81958b]">Pratinjau antarmuka Phase 02 · Tidak terhubung database · Seluruh angka adalah data sintetis</p>
+      <p className="mt-6 text-[10px] uppercase tracking-[0.055em] text-[#81958b]">Pratinjau antarmuka Phase 02 � Tidak terhubung database � Seluruh angka adalah data sintetis</p>
     </>
   );
 }
+

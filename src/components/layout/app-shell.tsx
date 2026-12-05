@@ -72,11 +72,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="min-h-screen bg-[var(--canvas)]">
-      <aside className="app-sidebar hidden lg:flex"><SidebarContent pathname={pathname} /></aside>
+      <aside className="app-sidebar sidebar-pattern hidden lg:flex"><SidebarContent pathname={pathname} /></aside>
       {drawerOpen ? (
         <div className="fixed inset-0 z-50 lg:hidden">
           <button aria-label="Tutup menu" className="absolute inset-0 bg-[#062a20]/55" onClick={() => setDrawerOpen(false)} type="button" />
-          <aside className="relative flex h-full w-[min(300px,84vw)] flex-col bg-[var(--green-950)] shadow-2xl">
+          <aside className="sidebar-pattern relative flex h-full w-[min(300px,84vw)] flex-col overflow-hidden bg-[var(--green-950)] shadow-2xl">
             <button aria-label="Tutup menu" className="absolute right-3 top-4 z-10 grid size-10 place-items-center rounded-lg text-white hover:bg-white/10" onClick={() => setDrawerOpen(false)} type="button"><Icon name="x" /></button>
             <SidebarContent close={() => setDrawerOpen(false)} pathname={pathname} />
           </aside>
@@ -100,4 +100,5 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     </div>
   );
 }
+
 
