@@ -33,12 +33,12 @@ export default function DashboardPage() {
       </div>
 
       <div className="mt-5 grid gap-5 xl:grid-cols-[1.55fr_1fr]">
-        <Panel icon="chart" subtitle="Contoh pergerakan kas aktual bulan berjalan" title="Arus kas terkini">
-          <div className="grid gap-5 p-4 sm:grid-cols-[1fr_auto] sm:items-end sm:p-5">
-            <div className="flex h-44 items-end gap-2 border-b border-l border-[#dbe5de] px-3 sm:gap-4 sm:px-4">
-              {[{ label: "1", height: 45 }, { label: "5", height: 68 }, { label: "10", height: 38 }, { label: "15", height: 82 }, { label: "20", height: 56 }, { label: "25", height: 74 }, { label: "30", height: 48 }].map((bar, index) => <div className="flex h-full flex-1 flex-col justify-end" key={bar.label}><span className="w-full rounded-t-[5px] bg-[#2f8060]" style={{ height: `${bar.height}%`, opacity: .62 + index * .05 }} /><span className="py-2 text-center text-[9px] text-[var(--muted)]">{bar.label}</span></div>)}
+        <Panel icon="chart" subtitle="Perbandingan pemasukan dan pengeluaran per bulan" title="Arus kas bulanan">
+          <div className="p-4 sm:p-5">
+            <div className="mb-4 flex flex-wrap items-center gap-5 text-[11px]"><span className="flex items-center gap-2 text-[var(--muted)]"><i className="size-2.5 rounded-sm bg-[#176747]" />Pemasukan</span><span className="flex items-center gap-2 text-[var(--muted)]"><i className="size-2.5 rounded-sm bg-[#d2a65a]" />Pengeluaran</span></div>
+            <div className="flex h-52 items-end gap-3 border-b border-l border-[#dbe5de] px-3 pt-3 sm:gap-5 sm:px-5">
+              {[{ month: "Jul", income: 54, expense: 32 }, { month: "Agu", income: 72, expense: 45 }, { month: "Sep", income: 48, expense: 39 }, { month: "Okt", income: 86, expense: 52 }, { month: "Nov", income: 68, expense: 44 }, { month: "Des", income: 78, expense: 36 }].map((item) => <div className="flex h-full min-w-0 flex-1 flex-col justify-end" key={item.month}><div className="flex flex-1 items-end justify-center gap-1 sm:gap-2"><span className="w-[38%] max-w-7 rounded-t-[4px] bg-[#176747]" style={{ height: `${item.income}%` }} /><span className="w-[38%] max-w-7 rounded-t-[4px] bg-[#d2a65a]" style={{ height: `${item.expense}%` }} /></div><span className="py-2 text-center text-[9px] font-medium text-[var(--muted)]">{item.month}</span></div>)}
             </div>
-            <div className="space-y-3 text-xs sm:min-w-36"><p className="flex items-center justify-between gap-6"><span className="text-[var(--muted)]">Masuk</span><strong className="text-[var(--green-800)]">Rp12,5 jt</strong></p><p className="flex items-center justify-between gap-6"><span className="text-[var(--muted)]">Keluar</span><strong className="text-[#9a6420]">Rp4,28 jt</strong></p><p className="border-t border-[var(--border)] pt-3 text-[10px] leading-4 text-[var(--muted)]">Visual contoh untuk validasi desain, bukan data keluarga.</p></div>
           </div>
         </Panel>
         <Panel icon="receipt" subtitle="Proporsi kas keluar berdasarkan kategori" title="Komposisi pengeluaran">
