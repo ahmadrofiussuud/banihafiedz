@@ -84,15 +84,15 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       ) : null}
       <div className="lg:pl-[244px]">
         <header className="app-topbar">
-          <div className="flex items-center gap-3 lg:hidden">
-            <button aria-expanded={drawerOpen} aria-label="Buka menu" className="grid size-11 place-items-center rounded-xl bg-[#e6f2ea] text-[var(--green-800)]" onClick={() => setDrawerOpen(true)} type="button"><Icon name="menu" size={22} /></button>
-            <div><p className="text-sm font-extrabold text-[var(--green-900)]">BANI HAFIEDZ</p><p className="text-[10px] text-[var(--muted)]">Keuangan keluarga</p></div>
+          <div className="flex min-w-0 items-center gap-3 lg:hidden">
+            <button aria-expanded={drawerOpen} aria-label="Buka menu" className="mobile-menu-button" onClick={() => setDrawerOpen(true)} type="button"><Icon name="menu" size={22} /></button>
+            <div className="min-w-0"><p className="truncate text-[16px] font-extrabold tracking-[-.01em] text-[var(--green-700)]">BANI HAFIEDZ</p><p className="truncate text-[10px] text-[var(--muted)]">Keuangan keluarga privat</p></div>
           </div>
           <p className="hidden text-sm text-[var(--muted)] lg:block">Portal Keuangan <span className="px-1.5 text-[#a5b3aa]">/</span> {currentLabel}</p>
           <div className="ml-auto flex items-center gap-2 sm:gap-3">
             <label className="topbar-search hidden md:flex"><Icon name="search" size={17} /><span className="sr-only">Cari</span><input aria-label="Cari data" placeholder="Cari data..." readOnly /></label>
             <button aria-label="Notifikasi" className="relative grid size-10 place-items-center rounded-full text-[var(--green-800)] hover:bg-[#edf5ef]" type="button"><Icon name="bell" size={20} /><span className="absolute right-2 top-1.5 size-1.5 rounded-full bg-[#2e8d68]" /></button>
-            <span className="grid size-10 place-items-center rounded-full bg-[#e8f3ec] text-xs font-bold text-[var(--green-800)]">AK</span>
+            <span className="grid size-10 place-items-center rounded-full bg-[#dcefe3] text-xs font-bold text-[var(--green-800)]">FH</span>
           </div>
         </header>
         <main className="min-h-[calc(100vh-76px)] px-4 py-7 sm:px-7 lg:px-9 lg:py-8 xl:px-[37px]"><div className="mx-auto w-full max-w-[1180px]">{children}</div></main>
