@@ -3,6 +3,7 @@ import {useCallback,useEffect,useState} from "react";
 import {Icon} from "@/components/ui/icon";
 import {StatusPill} from "@/components/finance/finance-ui";
 import {jakartaToday} from "@/lib/date";
+import {apiError} from "@/lib/client/api-error";
 type Bill={id:string;name:string;amount_idr:number;billing_month:string;due_date:string|null;status:"unpaid"|"scheduled"|"paid"|"void"};
 type Category={id:string;name:string};
 type Form={name:string;amount_idr:string;billing_month:string;due_date:string;status:"unpaid"|"scheduled"};
@@ -16,8 +17,8 @@ export function BillManager(){
  function add(){setEditing(null);setForm(blank());setOpen(true);setMessage("");}
  function edit(x:Bill){setEditing(x.id);setForm({name:x.name,amount_idr:String(x.amount_idr),billing_month:x.billing_month,due_date:x.due_date??"",status:x.status==="scheduled"?"scheduled":"unpaid"});setOpen(true);}
  function pay(x:Bill){setPaying(x);setPayDate(jakartaToday());setPayCategory("");setPayNotes("");setRequestKey(crypto.randomUUID());setMessage("");}
- async function save(e:React.FormEvent){e.preventDefault();setSaving(true);const r=await fetch(`/api/bills${editing?`?id=${editing}`:""}`,{method:editing?"PATCH":"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...form,amount_idr:Number(form.amount_idr)})});if(r.ok){setOpen(false);setMessage(editing?"Tagihan diperbarui.":"Tagihan ditambahkan.");await load();}else setMessage("Tagihan gagal disimpan.");setSaving(false);}
- async function payNow(e:React.FormEvent){e.preventDefault();if(!paying)return;setSaving(true);const r=await fetch("/api/bills/pay",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({bill_id:paying.id,request_key:requestKey,category_id:payCategory,payment_date:payDate,notes:payNotes})});if(r.ok){setPaying(null);setMessage("Tagihan lunas dan pengeluaran tercatat.");await load();}else setMessage("Pembayaran gagal; tidak ada perubahan sebagian.");setSaving(false);}
+ async function save(e:React.FormEvent){e.preventDefault();setSaving(true);const r=await fetch(`/api/bills${editing?`?id=${editing}`:""}`,{method:editing?"PATCH":"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...form,amount_idr:Number(form.amount_idr)})});if(r.ok){setOpen(false);setMessage(editing?"Tagihan diperbarui.":"Tagihan ditambahkan.");await load();}else setMessage(await apiError(r,"Tagihan gagal disimpan."));setSaving(false);}
+ async function payNow(e:React.FormEvent){e.preventDefault();if(!paying)return;setSaving(true);const r=await fetch("/api/bills/pay",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({bill_id:paying.id,request_key:requestKey,category_id:payCategory,payment_date:payDate,notes:payNotes})});if(r.ok){setPaying(null);setMessage("Tagihan lunas dan pengeluaran tercatat.");await load();}else setMessage(await apiError(r,"Pembayaran gagal; tidak ada perubahan sebagian."));setSaving(false);}
  async function cancel(x:Bill){if(!confirm(`Batalkan tagihan ${x.name}?`))return;const r=await fetch(`/api/bills?id=${x.id}`,{method:"DELETE"});setMessage(r.ok?"Tagihan dibatalkan; riwayat tetap tersimpan.":"Tagihan gagal dibatalkan.");if(r.ok)await load();}
  const active=items.filter(x=>x.status!=="void");
  return <><div className="mb-5 flex flex-wrap items-center justify-between gap-3"><div><p className="text-sm text-[var(--muted)]">Tagihan belum mengurangi kas sebelum pembayaran dicatat.</p>{message&&<p className="mt-1 text-xs font-semibold text-[var(--green-700)]">{message}</p>}</div><button className="finance-button" onClick={add}><Icon name="plus" size={17}/>Tambah tagihan</button></div>

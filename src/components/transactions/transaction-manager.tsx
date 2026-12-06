@@ -4,12 +4,14 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { Icon } from "@/components/ui/icon";
 import { StatusPill } from "@/components/finance/finance-ui";
+import { apiError } from "@/lib/client/api-error";
+import { jakartaToday } from "@/lib/date";
 
 type Category = { id: string; name: string; direction: "inflow" | "outflow" | "both"; context: string };
 type Transaction = { id: string; business_date: string; direction: "inflow" | "outflow"; classification: string; amount_idr: number; category_id: string; context_label: string | null; notes: string | null; is_void: boolean; void_reason: string | null; categories?: { name: string } | null };
 type FormState = { business_date: string; direction: "inflow" | "outflow"; classification: string; amount_idr: string; category_id: string; context_label: string; notes: string };
 
-const initialForm = (): FormState => ({ business_date: new Date().toISOString().slice(0, 10), direction: "inflow", classification: "business_income", amount_idr: "", category_id: "", context_label: "", notes: "" });
+const initialForm = (): FormState => ({ business_date: jakartaToday(), direction: "inflow", classification: "business_income", amount_idr: "", category_id: "", context_label: "", notes: "" });
 const idr = new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 });
 
 export function TransactionManager() {
@@ -27,7 +29,7 @@ export function TransactionManager() {
     setLoading(true);
     const response = await fetch("/api/transactions", { cache: "no-store" });
     if (response.ok) { const data = await response.json(); setItems(data.transactions); setCategories(data.categories); }
-    else setMessage("Data transaksi gagal dimuat.");
+    else setMessage(await apiError(response, "Data transaksi gagal dimuat."));
     setLoading(false);
   }, []);
 
@@ -45,7 +47,7 @@ export function TransactionManager() {
     event.preventDefault(); setSaving(true); setMessage("");
     const response = await fetch(`/api/transactions${editing ? `?id=${editing}` : ""}`, { method: editing ? "PATCH" : "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...form, amount_idr: Number(form.amount_idr) }) });
     if (response.ok) { setOpen(false); setForm(initialForm()); setEditing(null); setMessage(editing ? "Transaksi berhasil diperbarui." : "Transaksi berhasil ditambahkan."); await load(); }
-    else setMessage("Transaksi gagal disimpan. Periksa kembali isian.");
+    else setMessage(await apiError(response, "Transaksi gagal disimpan. Periksa kembali isian."));
     setSaving(false);
   }
 
@@ -53,7 +55,7 @@ export function TransactionManager() {
     const reason = window.prompt("Alasan pembatalan transaksi (riwayat tetap disimpan):");
     if (!reason) return;
     const response = await fetch(`/api/transactions?id=${item.id}`, { method: "DELETE", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ reason }) });
-    setMessage(response.ok ? "Transaksi dibatalkan dan riwayat tetap tersimpan." : "Transaksi gagal dibatalkan.");
+    setMessage(response.ok ? "Transaksi dibatalkan dan riwayat tetap tersimpan." : await apiError(response, "Transaksi gagal dibatalkan."));
     if (response.ok) await load();
   }
 
