@@ -55,19 +55,4 @@ export function DetailList({ rows }: { rows: ListRow[] }) {
   );
 }
 
-export function FeaturePage({ eyebrow, title, description, metrics, primaryTitle, primarySubtitle, primaryRows, secondaryTitle, secondarySubtitle, secondaryRows, actionLabel, actionHref }: {
-  eyebrow: string; title: string; description: string;
-  metrics: Array<{ label: string; value: string; note: string; icon?: IconName }>;
-  primaryTitle: string; primarySubtitle: string; primaryRows: ListRow[];
-  secondaryTitle: string; secondarySubtitle: string; secondaryRows: ListRow[]; actionLabel?: string; actionHref?: string;
-}) {
-  return (
-    <>
-      <PageHeading action={actionLabel && actionHref ? <Button href={actionHref} icon="plus">{actionLabel}</Button> : undefined} description={description} eyebrow={eyebrow} title={title} />
-      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">{metrics.map((metric) => <MetricCard key={metric.label} {...metric} />)}</div>
-      <div className="mt-5 grid gap-5 xl:grid-cols-[1.65fr_1fr]"><Panel icon="clipboard" subtitle={primarySubtitle} title={primaryTitle}><DetailList rows={primaryRows} /></Panel><Panel icon="target" subtitle={secondarySubtitle} title={secondaryTitle}><DetailList rows={secondaryRows} /></Panel></div>
-      <p className="mt-6 text-[10px] uppercase tracking-[0.055em] text-[#81958b]">Pratinjau antarmuka Phase 02 � Tidak terhubung database � Seluruh angka adalah data sintetis</p>
-    </>
-  );
-}
 

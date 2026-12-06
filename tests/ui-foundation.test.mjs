@@ -17,11 +17,15 @@ test("fondasi UI Phase 02 tersedia", () => {
   for (const file of [
     "src/components/layout/app-shell.tsx",
     "src/components/finance/finance-ui.tsx",
-    "src/components/finance/route-previews.tsx",
     "src/components/ui/icon.tsx",
   ]) {
     assert.equal(existsSync(file), true, `Komponen UI tidak ditemukan: ${file}`);
   }
+});
+
+test("komponen preview sintetis sudah dibersihkan", () => {
+  assert.equal(existsSync("src/components/finance/route-previews.tsx"), false);
+  assert.equal(existsSync("src/components/layout/phase-placeholder.tsx"), false);
 });
 
 test("seluruh route aplikasi memakai shell Phase 02", () => {
