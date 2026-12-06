@@ -61,6 +61,7 @@ function SidebarContent({ pathname, close }: { pathname: string; close?: () => v
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [search, setSearch] = useState("");
 
   useEffect(() => {
     document.body.style.overflow = drawerOpen ? "hidden" : "";
@@ -68,6 +69,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   }, [drawerOpen]);
 
   const currentLabel = [...mainNavigation, ...accountNavigation].find((item) => isActive(pathname, item.href))?.label ?? "Portal Keuangan";
+  const searchResults = search.trim() ? [...mainNavigation, ...accountNavigation].filter((item) => item.label.toLocaleLowerCase("id").includes(search.trim().toLocaleLowerCase("id"))) : [];
 
   return (
     <div className="min-h-screen bg-[var(--canvas)]">
@@ -89,8 +91,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </div>
           <p className="hidden text-sm text-[var(--muted)] lg:block">Portal Keuangan <span className="px-1.5 text-[#a5b3aa]">/</span> {currentLabel}</p>
           <div className="ml-auto flex items-center gap-2 sm:gap-3">
-            <label className="topbar-search hidden md:flex"><Icon name="search" size={17} /><span className="sr-only">Cari</span><input aria-label="Cari data" placeholder="Cari data..." readOnly /></label>
-            <button aria-label="Notifikasi" className="relative grid size-10 place-items-center rounded-full text-[var(--green-800)] hover:bg-[#edf5ef]" type="button"><Icon name="bell" size={20} /><span className="absolute right-2 top-1.5 size-1.5 rounded-full bg-[#2e8d68]" /></button>
+            <div className="relative hidden md:block">
+              <label className="topbar-search flex"><Icon name="search" size={17} /><span className="sr-only">Cari menu</span><input aria-label="Cari menu" autoComplete="off" onChange={(event) => setSearch(event.target.value)} placeholder="Cari menu..." value={search} /></label>
+              {search ? <div className="absolute right-0 top-[calc(100%+8px)] z-50 w-full min-w-56 overflow-hidden rounded-xl border border-[var(--border)] bg-white p-1.5 shadow-xl">{searchResults.length ? searchResults.map((item) => <Link className="flex items-center gap-2 rounded-lg px-3 py-2.5 text-xs font-semibold text-[var(--green-900)] hover:bg-[#edf5ef]" href={item.href} key={item.href} onClick={() => setSearch("")}><Icon name={item.icon} size={16} />{item.label}</Link>) : <p className="px-3 py-3 text-xs text-[var(--muted)]">Menu tidak ditemukan.</p>}</div> : null}
+            </div>
+            <Link aria-label="Lihat tagihan" className="relative grid size-10 place-items-center rounded-full text-[var(--green-800)] hover:bg-[#edf5ef]" href="/tagihan"><Icon name="bell" size={20} /><span className="absolute right-2 top-1.5 size-1.5 rounded-full bg-[#2e8d68]" /></Link>
             <span className="grid size-10 place-items-center rounded-full bg-[#dcefe3] text-xs font-bold text-[var(--green-800)]">FH</span>
           </div>
         </header>

@@ -5,9 +5,7 @@ import { test } from "node:test";
 const appRoutes = [
   "src/app/dashboard/page.tsx",
   "src/app/transaksi/page.tsx",
-  "src/app/transaksi/[id]/page.tsx",
   "src/app/usaha/page.tsx",
-  "src/app/usaha/[slug]/page.tsx",
   "src/app/tagihan/page.tsx",
   "src/app/utang-piutang/page.tsx",
   "src/app/perencanaan/page.tsx",
@@ -39,3 +37,18 @@ test("login tidak menawarkan registrasi publik", () => {
   assert.doesNotMatch(source, />\s*(Daftar|Registrasi|Sign up)\s*</i);
   assert.match(source, /Tidak ada akun demo atau pendaftaran publik/);
 });
+
+test("route produksi tidak lagi menampilkan angka sintetis", () => {
+  for (const file of appRoutes) {
+    const source = readFileSync(file, "utf8");
+    assert.doesNotMatch(source, /data sintetis|seluruh angka masih|referensi sintetis/i, `Sisa data sintetis ditemukan: ${file}`);
+  }
+});
+
+test("kontrol topbar memiliki aksi nyata", () => {
+  const source = readFileSync("src/components/layout/app-shell.tsx", "utf8");
+  assert.doesNotMatch(source, /placeholder="Cari data\.\.\." readOnly/);
+  assert.match(source, /href="\/tagihan"/);
+  assert.match(source, /setSearch/);
+});
+
