@@ -3,11 +3,12 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Icon } from "@/components/ui/icon";
 import { StatusPill } from "@/components/finance/finance-ui";
+import { jakartaToday } from "@/lib/date";
 
 type Category = { id: string; name: string };
 type Split = { id: string; business_type: "garam" | "tembakau"; distributable_amount_idr: number; recipient_label: string; recipient_numerator: number; recipient_denominator: number; recipient_share_idr: number; family_share_idr: number; basis_note: string; transactions: { business_date: string; context_label: string | null; is_void: boolean } | null };
 type Form = { business_type: "garam" | "tembakau"; business_date: string; category_id: string; distributable_amount_idr: string; recipient_label: string; recipient_numerator: string; recipient_denominator: string; basis_note: string; context_label: string; notes: string };
-const blank = (): Form => ({ business_type: "garam", business_date: new Date().toISOString().slice(0,10), category_id: "", distributable_amount_idr: "", recipient_label: "Pekerja", recipient_numerator: "1", recipient_denominator: "3", basis_note: "", context_label: "Penerimaan Garam", notes: "" });
+const blank = (): Form => ({ business_type: "garam", business_date: jakartaToday(), category_id: "", distributable_amount_idr: "", recipient_label: "Pekerja", recipient_numerator: "1", recipient_denominator: "3", basis_note: "", context_label: "Penerimaan Garam", notes: "" });
 const rupiah = new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 });
 
 export function BusinessIncomeManager() {

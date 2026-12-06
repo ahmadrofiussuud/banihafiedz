@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { ACCESS_COOKIE, getAuthConfig, isSameOrigin } from "@/lib/auth/core";
+import { isActualDate } from "@/lib/date";
 
 function session(request: NextRequest) {
   const token = request.cookies.get(ACCESS_COOKIE)?.value;
@@ -24,7 +25,7 @@ export async function PUT(request: NextRequest) {
   const amount = Number(body.opening_balance_idr);
   const date = String(body.opening_date ?? "");
   const reason = String(body.correction_reason ?? "").trim().slice(0, 500);
-  if (!Number.isSafeInteger(amount) || !/^\d{4}-\d{2}-\d{2}$/.test(date) || reason.length < 3) return NextResponse.json({ error: "INVALID_INPUT" }, { status: 400 });
+  if (!Number.isSafeInteger(amount) || amount < 0 || !isActualDate(date) || reason.length < 3) return NextResponse.json({ error: "INVALID_INPUT" }, { status: 400 });
   const response = await fetch(`${auth.config.url}/rest/v1/cash_settings?on_conflict=singleton`, { method: "POST", headers: { ...auth.headers, Prefer: "resolution=merge-duplicates,return=representation" }, body: JSON.stringify({ singleton: true, opening_balance_idr: amount, opening_date: date, correction_reason: reason }), cache: "no-store" });
   const data = await response.json().catch(() => null);
   if (!response.ok) return NextResponse.json(data, { status: response.status });

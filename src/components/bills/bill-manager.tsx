@@ -2,19 +2,20 @@
 import {useCallback,useEffect,useState} from "react";
 import {Icon} from "@/components/ui/icon";
 import {StatusPill} from "@/components/finance/finance-ui";
+import {jakartaToday} from "@/lib/date";
 type Bill={id:string;name:string;amount_idr:number;billing_month:string;due_date:string|null;status:"unpaid"|"scheduled"|"paid"|"void"};
 type Category={id:string;name:string};
 type Form={name:string;amount_idr:string;billing_month:string;due_date:string;status:"unpaid"|"scheduled"};
-const blank=():Form=>({name:"",amount_idr:"",billing_month:`${new Date().toISOString().slice(0,7)}-01`,due_date:"",status:"unpaid"});
+const blank=():Form=>({name:"",amount_idr:"",billing_month:`${jakartaToday().slice(0,7)}-01`,due_date:"",status:"unpaid"});
 const idr=new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0});
 export function BillManager(){
  const[items,setItems]=useState<Bill[]>([]),[categories,setCategories]=useState<Category[]>([]),[form,setForm]=useState<Form>(blank),[editing,setEditing]=useState<string|null>(null),[open,setOpen]=useState(false),[loading,setLoading]=useState(true),[saving,setSaving]=useState(false),[message,setMessage]=useState("");
- const[paying,setPaying]=useState<Bill|null>(null),[payDate,setPayDate]=useState(new Date().toISOString().slice(0,10)),[payCategory,setPayCategory]=useState(""),[payNotes,setPayNotes]=useState(""),[requestKey,setRequestKey]=useState("");
+ const[paying,setPaying]=useState<Bill|null>(null),[payDate,setPayDate]=useState(jakartaToday),[payCategory,setPayCategory]=useState(""),[payNotes,setPayNotes]=useState(""),[requestKey,setRequestKey]=useState("");
  const load=useCallback(async()=>{setLoading(true);const[b,c]=await Promise.all([fetch("/api/bills",{cache:"no-store"}),fetch("/api/bills/pay",{cache:"no-store"})]);if(b.ok)setItems(await b.json());else setMessage("Tagihan gagal dimuat.");if(c.ok)setCategories(await c.json());setLoading(false);},[]);
  useEffect(()=>{const t=window.setTimeout(()=>void load(),0);return()=>window.clearTimeout(t);},[load]);
  function add(){setEditing(null);setForm(blank());setOpen(true);setMessage("");}
  function edit(x:Bill){setEditing(x.id);setForm({name:x.name,amount_idr:String(x.amount_idr),billing_month:x.billing_month,due_date:x.due_date??"",status:x.status==="scheduled"?"scheduled":"unpaid"});setOpen(true);}
- function pay(x:Bill){setPaying(x);setPayDate(new Date().toISOString().slice(0,10));setPayCategory("");setPayNotes("");setRequestKey(crypto.randomUUID());setMessage("");}
+ function pay(x:Bill){setPaying(x);setPayDate(jakartaToday());setPayCategory("");setPayNotes("");setRequestKey(crypto.randomUUID());setMessage("");}
  async function save(e:React.FormEvent){e.preventDefault();setSaving(true);const r=await fetch(`/api/bills${editing?`?id=${editing}`:""}`,{method:editing?"PATCH":"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...form,amount_idr:Number(form.amount_idr)})});if(r.ok){setOpen(false);setMessage(editing?"Tagihan diperbarui.":"Tagihan ditambahkan.");await load();}else setMessage("Tagihan gagal disimpan.");setSaving(false);}
  async function payNow(e:React.FormEvent){e.preventDefault();if(!paying)return;setSaving(true);const r=await fetch("/api/bills/pay",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({bill_id:paying.id,request_key:requestKey,category_id:payCategory,payment_date:payDate,notes:payNotes})});if(r.ok){setPaying(null);setMessage("Tagihan lunas dan pengeluaran tercatat.");await load();}else setMessage("Pembayaran gagal; tidak ada perubahan sebagian.");setSaving(false);}
  async function cancel(x:Bill){if(!confirm(`Batalkan tagihan ${x.name}?`))return;const r=await fetch(`/api/bills?id=${x.id}`,{method:"DELETE"});setMessage(r.ok?"Tagihan dibatalkan; riwayat tetap tersimpan.":"Tagihan gagal dibatalkan.");if(r.ok)await load();}
