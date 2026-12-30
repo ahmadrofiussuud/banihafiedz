@@ -3,6 +3,8 @@ const messages: Record<string, string> = {
   INVALID_ORIGIN: "Sesi keamanan tidak valid. Muat ulang halaman lalu coba lagi.",
   UNAUTHORIZED: "Sesi login telah berakhir. Silakan masuk kembali.",
   ROW_NOT_CHANGED: "Data tidak ditemukan atau sudah berubah.",
+  VOID_REASON_REQUIRED: "Masukkan alasan pembatalan minimal 3 karakter.",
+  OBLIGATION_LOCKED_AFTER_PAYMENT: "Jenis dan nominal pokok tidak dapat diubah setelah ada pembayaran.",
   WRITE_FAILED: "Data tidak berhasil disimpan. Tidak ada perubahan sebagian.",
   AMOUNT_LOCKED_AFTER_REALIZATION: "Nominal tidak dapat diubah setelah direalisasikan sebagian.",
 };
@@ -16,4 +18,3 @@ export async function apiError(response: Response, fallback: string) {
   if (response.status === 409) return data?.message || "Perubahan bertabrakan dengan data terbaru. Muat ulang lalu coba lagi.";
   return fallback;
 }
-

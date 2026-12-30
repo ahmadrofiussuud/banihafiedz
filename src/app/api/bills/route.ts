@@ -50,7 +50,7 @@ export async function PATCH(request: NextRequest) {
   const auth = session(request); if (!auth) return NextResponse.json({ error: "UNAUTHORIZED" }, { status: 401 });
   const id = request.nextUrl.searchParams.get("id"); const body = await payload(request);
   if (!id || !body) return NextResponse.json({ error: "INVALID_INPUT" }, { status: 400 });
-  const response = await fetch(`${auth.config.url}/rest/v1/monthly_bills?id=eq.${encodeURIComponent(id)}&status=neq.paid&status=neq.void`, { method: "PATCH", headers: { ...auth.headers, Prefer: "return=representation" }, body: JSON.stringify(body), cache: "no-store" });
+  const response = await fetch(`${auth.config.url}/rest/v1/monthly_bills?id=eq.${encodeURIComponent(id)}&status=in.(unpaid,scheduled)`, { method: "PATCH", headers: { ...auth.headers, Prefer: "return=representation" }, body: JSON.stringify(body), cache: "no-store" });
   const data = await response.json().catch(() => null);
   return writeResult(response, data, 200);
 }
@@ -59,8 +59,7 @@ export async function DELETE(request: NextRequest) {
   if (!mutationAllowed(request)) return NextResponse.json({ error: "INVALID_ORIGIN" }, { status: 403 });
   const auth = session(request); if (!auth) return NextResponse.json({ error: "UNAUTHORIZED" }, { status: 401 });
   const id = request.nextUrl.searchParams.get("id"); if (!id) return NextResponse.json({ error: "ID_REQUIRED" }, { status: 400 });
-  const response = await fetch(`${auth.config.url}/rest/v1/monthly_bills?id=eq.${encodeURIComponent(id)}&status=neq.paid`, { method: "PATCH", headers: { ...auth.headers, Prefer: "return=representation" }, body: JSON.stringify({ status: "void" }), cache: "no-store" });
+  const response = await fetch(`${auth.config.url}/rest/v1/monthly_bills?id=eq.${encodeURIComponent(id)}&status=in.(unpaid,scheduled)`, { method: "PATCH", headers: { ...auth.headers, Prefer: "return=representation" }, body: JSON.stringify({ status: "void" }), cache: "no-store" });
   const data = await response.json().catch(() => null);
   return writeResult(response, data, 200);
 }
-

@@ -91,3 +91,11 @@ The source, TypeScript, route manifest, production build, and primary browser vi
 ## Next authorized action
 
 Collect the five account names and email addresses, then provision one admin and four member accounts using admin-controlled metadata. Deployment remains out of scope.
+
+## Phase 07–08 follow-up — 30 December 2026
+
+- Production Supabase was reactivated (Healthy); all five authorized accounts are active and the Filda account remains admin.
+- Live transaction UAT verified creation, persistence after sign-in, and editing of a clearly labelled synthetic transaction. Browser-native cancellation did not open in the in-app browser; the synthetic entry was voided directly in Supabase and does not affect actual cash.
+- Replaced browser-native confirmation/prompt in transactions, bills, debt/receivables and plans with an accessible in-page dialog, submission locking, actionable errors and required reason for transaction cancellation.
+- Tightened mutation filters and zero-row handling; unpaid obligation edits keep principal and outstanding amounts aligned, and partial-payment amounts remain locked. No production database schema or account changes are required.
+- Acceptance gate: rerun automated checks, deploy the patch, and verify cancellation and remaining module CRUD through authenticated production UAT. The earlier phase status and onboarding notes above are historical.
